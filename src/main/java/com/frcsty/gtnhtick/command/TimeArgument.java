@@ -1,10 +1,7 @@
 package com.frcsty.gtnhtick.command;
 
-import java.util.Locale;
-
-import net.minecraft.command.CommandException;
-
 import com.frcsty.gtnhtick.util.Messages;
+import net.minecraft.command.CommandException;
 
 /** Vanilla-style time argument: a number with an optional unit, t (ticks), s (seconds = 20 t) or d (days = 24000 t). */
 public final class TimeArgument {
@@ -47,9 +44,5 @@ public final class TimeArgument {
 
     private static CommandException error(String key, Object... args) {
         return new CommandException(Messages.asKey(Messages.translate(key, args)));
-    }
-
-    static String lower(String s) {
-        return s.toLowerCase(Locale.ROOT);
     }
 }

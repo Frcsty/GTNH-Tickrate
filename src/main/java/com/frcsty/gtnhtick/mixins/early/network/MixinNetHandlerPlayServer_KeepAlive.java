@@ -1,12 +1,10 @@
 package com.frcsty.gtnhtick.mixins.early.network;
 
+import com.frcsty.gtnhtick.tick.ServerTickState;
 import net.minecraft.network.NetHandlerPlayServer;
-
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
-
-import com.frcsty.gtnhtick.tick.ServerTickState;
 
 /**
  * Keepalives go out every 40 ticks, but clients drop the connection after 20 s without packets: below 2 TPS idle

@@ -1,11 +1,10 @@
 package com.frcsty.gtnhtick.core;
 
+import com.gtnewhorizon.gtnhmixins.ILateMixinLoader;
+import com.gtnewhorizon.gtnhmixins.LateMixin;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-
-import com.gtnewhorizon.gtnhmixins.ILateMixinLoader;
-import com.gtnewhorizon.gtnhmixins.LateMixin;
 
 /** Mixins into other mods, loaded only when the mod is present. */
 @LateMixin

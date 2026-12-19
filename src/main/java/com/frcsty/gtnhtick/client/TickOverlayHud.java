@@ -1,19 +1,15 @@
 package com.frcsty.gtnhtick.client;
 
+import com.frcsty.gtnhtick.network.TickOverlayMessage;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import java.util.ArrayList;
 import java.util.List;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
-
 import org.lwjgl.opengl.GL11;
-
-import com.frcsty.gtnhtick.network.TickOverlayMessage;
-
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * /tick overlay: live server TPS and ms per tick in the top-left corner. Hidden while F3 is open (it uses the same
@@ -46,26 +42,26 @@ public class TickOverlayHud {
         }
         Minecraft mc = Minecraft.getMinecraft();
         TickOverlayMessage data = latest;
-        if (data == null || mc.gameSettings.showDebugInfo
-            || mc.gameSettings.hideGUI
-            || System.currentTimeMillis() - receivedAtMillis > STALE_AFTER_MILLIS) {
+        if (data == null
+                || mc.gameSettings.showDebugInfo
+                || mc.gameSettings.hideGUI
+                || System.currentTimeMillis() - receivedAtMillis > STALE_AFTER_MILLIS) {
             return;
         }
 
         // Rows of {label, value}; a null label means the value spans the whole row
         List<String[]> rows = new ArrayList<>();
         String target = data.sprinting ? "sprint" : format(data.targetRate);
-        rows.add(
-            new String[] { "TPS",
-                tpsColor(data) + format(data.measuredTps) + EnumChatFormatting.GRAY + " / " + target });
-        rows.add(
-            new String[] { "MSPT", msptColor(data) + format(data.millisPerTick) + EnumChatFormatting.GRAY + " ms" });
+        rows.add(new String[] {
+            "TPS", tpsColor(data) + format(data.measuredTps) + EnumChatFormatting.GRAY + " / " + target
+        });
+        rows.add(new String[] {"MSPT", msptColor(data) + format(data.millisPerTick) + EnumChatFormatting.GRAY + " ms"});
         if (data.sprinting) {
-            rows.add(new String[] { null, EnumChatFormatting.AQUA + "Sprinting" });
+            rows.add(new String[] {null, EnumChatFormatting.AQUA + "Sprinting"});
         } else if (data.stepping) {
-            rows.add(new String[] { null, EnumChatFormatting.AQUA + "Frozen - stepping" });
+            rows.add(new String[] {null, EnumChatFormatting.AQUA + "Frozen - stepping"});
         } else if (data.frozen) {
-            rows.add(new String[] { null, EnumChatFormatting.AQUA + "Frozen" });
+            rows.add(new String[] {null, EnumChatFormatting.AQUA + "Frozen"});
         }
 
         FontRenderer font = mc.fontRenderer;
@@ -108,8 +104,9 @@ public class TickOverlayHud {
             return EnumChatFormatting.WHITE;
         }
         float ratio = data.measuredTps / data.targetRate;
-        return ratio >= 0.95F ? EnumChatFormatting.GREEN
-            : ratio >= 0.75F ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED;
+        return ratio >= 0.95F
+                ? EnumChatFormatting.GREEN
+                : ratio >= 0.75F ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED;
     }
 
     /** Green within the tick budget (1000 / target ms), yellow up to 1.5x, red beyond. */
@@ -118,8 +115,9 @@ public class TickOverlayHud {
             return EnumChatFormatting.WHITE;
         }
         float budget = 1000.0F / data.targetRate;
-        return data.millisPerTick <= budget ? EnumChatFormatting.GREEN
-            : data.millisPerTick <= budget * 1.5F ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED;
+        return data.millisPerTick <= budget
+                ? EnumChatFormatting.GREEN
+                : data.millisPerTick <= budget * 1.5F ? EnumChatFormatting.YELLOW : EnumChatFormatting.RED;
     }
 
     private static String format(float value) {

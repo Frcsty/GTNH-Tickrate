@@ -49,8 +49,9 @@ public final class ClientTickState {
         if (rate == ServerTickState.DEFAULT_RATE && !frozen && !sprinting) {
             return null;
         }
-        StringBuilder line = new StringBuilder("Tick rate: ").append(String.format("%.1f", rate))
-            .append(" TPS");
+        StringBuilder line = new StringBuilder("Tick rate: ")
+                .append(String.format("%.1f", rate))
+                .append(" TPS");
         if (sprinting) {
             line.append(", sprinting");
         } else if (frozen) {

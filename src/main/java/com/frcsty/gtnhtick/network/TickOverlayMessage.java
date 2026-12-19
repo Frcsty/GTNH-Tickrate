@@ -1,7 +1,6 @@
 package com.frcsty.gtnhtick.network;
 
 import com.frcsty.gtnhtick.client.TickOverlayHud;
-
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
@@ -25,8 +24,13 @@ public class TickOverlayMessage implements IMessage {
 
     public TickOverlayMessage() {}
 
-    public TickOverlayMessage(float measuredTps, float millisPerTick, float targetRate, boolean frozen,
-        boolean stepping, boolean sprinting) {
+    public TickOverlayMessage(
+            float measuredTps,
+            float millisPerTick,
+            float targetRate,
+            boolean frozen,
+            boolean stepping,
+            boolean sprinting) {
         this.visible = true;
         this.measuredTps = measuredTps;
         this.millisPerTick = millisPerTick;
@@ -54,8 +58,10 @@ public class TickOverlayMessage implements IMessage {
 
     @Override
     public void toBytes(ByteBuf buf) {
-        buf.writeByte(
-            (visible ? VISIBLE : 0) | (frozen ? FROZEN : 0) | (stepping ? STEPPING : 0) | (sprinting ? SPRINTING : 0));
+        buf.writeByte((visible ? VISIBLE : 0)
+                | (frozen ? FROZEN : 0)
+                | (stepping ? STEPPING : 0)
+                | (sprinting ? SPRINTING : 0));
         buf.writeFloat(measuredTps);
         buf.writeFloat(millisPerTick);
         buf.writeFloat(targetRate);

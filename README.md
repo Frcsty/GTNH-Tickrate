@@ -185,6 +185,8 @@ freeze {
 
 The jar is `build/libs/gtnhtick-<version>.jar` (not the `-dev` or `-sources` one). The version comes from the latest git tag, or from the `VERSION` environment variable.
 
+Code is formatted with [palantir-java-format](https://github.com/palantir/palantir-java-format) through Spotless; run `./gradlew spotlessApply` before committing (the build fails on unformatted code).
+
 Implementation notes are in [DESIGN.md](DESIGN.md).
 
 ## License

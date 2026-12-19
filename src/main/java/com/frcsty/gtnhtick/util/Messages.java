@@ -1,7 +1,6 @@
 package com.frcsty.gtnhtick.util;
 
 import java.util.List;
-
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.management.ServerConfigurationManager;
@@ -39,14 +38,10 @@ public final class Messages {
         if (players == null) {
             return;
         }
-        ChatComponentTranslation message = new ChatComponentTranslation(
-            "chat.type.admin",
-            "Server",
-            new ChatComponentText(text));
-        message.getChatStyle()
-            .setColor(EnumChatFormatting.GRAY);
-        message.getChatStyle()
-            .setItalic(Boolean.TRUE);
+        ChatComponentTranslation message =
+                new ChatComponentTranslation("chat.type.admin", "Server", new ChatComponentText(text));
+        message.getChatStyle().setColor(EnumChatFormatting.GRAY);
+        message.getChatStyle().setItalic(Boolean.TRUE);
         @SuppressWarnings("unchecked")
         List<EntityPlayerMP> online = players.playerEntityList;
         for (EntityPlayerMP player : online) {

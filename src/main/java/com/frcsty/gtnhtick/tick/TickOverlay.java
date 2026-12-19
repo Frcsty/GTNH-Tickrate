@@ -1,21 +1,18 @@
 package com.frcsty.gtnhtick.tick;
 
+import com.frcsty.gtnhtick.network.TickNetwork;
+import com.frcsty.gtnhtick.network.TickOverlayMessage;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
-
 import net.minecraft.command.ICommand;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
-
-import com.frcsty.gtnhtick.network.TickNetwork;
-import com.frcsty.gtnhtick.network.TickOverlayMessage;
-
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent;
-import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Server side of /tick overlay: measures the real tick rate and sends it once a second to players who turned the
@@ -88,12 +85,12 @@ public final class TickOverlay {
             return;
         }
         TickOverlayMessage message = new TickOverlayMessage(
-            measuredTps,
-            (float) (averageNanos(server.tickTimeArray) / 1_000_000.0),
-            ServerTickState.getRate(),
-            ServerTickState.isFrozen(),
-            ServerTickState.isStepping(),
-            ServerTickState.isSprinting());
+                measuredTps,
+                (float) (averageNanos(server.tickTimeArray) / 1_000_000.0),
+                ServerTickState.getRate(),
+                ServerTickState.isFrozen(),
+                ServerTickState.isStepping(),
+                ServerTickState.isSprinting());
         @SuppressWarnings("unchecked")
         List<EntityPlayerMP> online = server.getConfigurationManager().playerEntityList;
         Set<UUID> sent = new HashSet<>();
@@ -110,7 +107,7 @@ public final class TickOverlay {
             sent.add(id);
         }
         // Drop players who are gone or lost permission
-        for (Iterator<UUID> it = subscribers.iterator(); it.hasNext();) {
+        for (Iterator<UUID> it = subscribers.iterator(); it.hasNext(); ) {
             if (!sent.contains(it.next())) {
                 it.remove();
             }

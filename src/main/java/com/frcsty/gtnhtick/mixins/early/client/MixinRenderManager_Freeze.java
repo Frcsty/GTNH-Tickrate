@@ -1,15 +1,13 @@
 package com.frcsty.gtnhtick.mixins.early.client;
 
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.entity.Entity;
-
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
-
 import com.frcsty.gtnhtick.tick.ClientTickState;
 import com.frcsty.gtnhtick.tick.FreezeRules;
 import com.llamalad7.mixinextras.sugar.Local;
+import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.entity.Entity;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 /**
  * Frozen entities render at partialTicks = 1 (their current state), like vanilla. With the frame's partialTicks they

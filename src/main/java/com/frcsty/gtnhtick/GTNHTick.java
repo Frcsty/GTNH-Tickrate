@@ -1,15 +1,8 @@
 package com.frcsty.gtnhtick;
 
-import net.minecraft.command.ICommand;
-import net.minecraft.server.MinecraftServer;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
 import com.frcsty.gtnhtick.command.CommandTick;
 import com.frcsty.gtnhtick.tick.ServerTickState;
 import com.frcsty.gtnhtick.tick.TickOverlay;
-
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -17,13 +10,17 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerAboutToStartEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
+import net.minecraft.command.ICommand;
+import net.minecraft.server.MinecraftServer;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 @Mod(
-    modid = GTNHTick.MODID,
-    name = "GTNH Tick",
-    version = Tags.VERSION,
-    acceptedMinecraftVersions = "[1.7.10]",
-    acceptableRemoteVersions = "*")
+        modid = GTNHTick.MODID,
+        name = "GTNH Tick",
+        version = Tags.VERSION,
+        acceptedMinecraftVersions = "[1.7.10]",
+        acceptableRemoteVersions = "*")
 public class GTNHTick {
 
     public static final String MODID = "gtnhtick";
@@ -67,16 +64,13 @@ public class GTNHTick {
     }
 
     private static void warnOnCollision(MinecraftServer server, String name) {
-        Object existing = server.getCommandManager()
-            .getCommands()
-            .get(name);
+        Object existing = server.getCommandManager().getCommands().get(name);
         if (existing instanceof ICommand) {
             LOG.warn(
-                "Command /{} is already registered by {}; GTNH Tick registers its own /{}",
-                name,
-                existing.getClass()
-                    .getName(),
-                name);
+                    "Command /{} is already registered by {}; GTNH Tick registers its own /{}",
+                    name,
+                    existing.getClass().getName(),
+                    name);
         }
     }
 }

@@ -1,7 +1,6 @@
 package com.frcsty.gtnhtick.tick;
 
 import com.frcsty.gtnhtick.Config;
-
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.gameevent.TickEvent;
 

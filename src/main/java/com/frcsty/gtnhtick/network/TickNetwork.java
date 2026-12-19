@@ -1,14 +1,12 @@
 package com.frcsty.gtnhtick.network;
 
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.server.MinecraftServer;
-
 import com.frcsty.gtnhtick.GTNHTick;
 import com.frcsty.gtnhtick.tick.ServerTickState;
-
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.server.MinecraftServer;
 
 /** Server to client sync of the tick state. Clients without the mod ignore the channel. */
 public final class TickNetwork {
@@ -25,9 +23,9 @@ public final class TickNetwork {
 
     /** Sends the current state to every connected player. */
     public static void broadcastState() {
-        if (channel == null || MinecraftServer.getServer() == null
-            || MinecraftServer.getServer()
-                .getConfigurationManager() == null) {
+        if (channel == null
+                || MinecraftServer.getServer() == null
+                || MinecraftServer.getServer().getConfigurationManager() == null) {
             return;
         }
         channel.sendToAll(currentState());
@@ -47,9 +45,9 @@ public final class TickNetwork {
 
     private static TickStateMessage currentState() {
         return new TickStateMessage(
-            ServerTickState.getRate(),
-            ServerTickState.isFrozen(),
-            ServerTickState.isStepping(),
-            ServerTickState.isSprinting());
+                ServerTickState.getRate(),
+                ServerTickState.isFrozen(),
+                ServerTickState.isStepping(),
+                ServerTickState.isSprinting());
     }
 }

@@ -1,11 +1,14 @@
 package com.frcsty.gtnhtick.command;
 
+import com.frcsty.gtnhtick.tick.ServerTickState;
+import com.frcsty.gtnhtick.tick.TickOverlay;
+import com.frcsty.gtnhtick.util.Messages;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
-
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommandSender;
@@ -16,20 +19,16 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.DimensionManager;
 
-import com.frcsty.gtnhtick.tick.ServerTickState;
-import com.frcsty.gtnhtick.tick.TickOverlay;
-import com.frcsty.gtnhtick.util.Messages;
-
 /**
- * /tick (alias /tickrate), modelled on vanilla 1.20.3+:
- * query, rate, freeze, unfreeze, step [time|stop], sprint (time|stop).
+ * /tick (alias /tickrate), modelled on vanilla 1.20.3+: query [dimensions], rate, freeze, unfreeze,
+ * step [time|stop], sprint (time|start|stop), and overlay.
  */
 public class CommandTick extends CommandBase {
 
     private static final int DIMENSIONS_SHOWN = 10;
 
-    private static final List<String> SUBCOMMANDS = Arrays
-        .asList("query", "rate", "freeze", "unfreeze", "step", "sprint", "overlay");
+    private static final List<String> SUBCOMMANDS =
+            Arrays.asList("query", "rate", "freeze", "unfreeze", "step", "sprint", "overlay");
 
     @Override
     public String getCommandName() {
@@ -56,7 +55,7 @@ public class CommandTick extends CommandBase {
         if (args.length == 0) {
             throw new WrongUsageException(getCommandUsage(sender));
         }
-        switch (TimeArgument.lower(args[0])) {
+        switch (args[0].toLowerCase(Locale.ROOT)) {
             case "query" -> {
                 if (args.length >= 2 && "dimensions".equalsIgnoreCase(args[1])) {
                     queryDimensions(sender);
@@ -92,10 +91,10 @@ public class CommandTick extends CommandBase {
         }
         if (Float.isNaN(rate) || rate < ServerTickState.MIN_RATE || rate > ServerTickState.MAX_RATE) {
             throw error(
-                "command.tick.rate.outOfRange",
-                args[1],
-                formatRate(ServerTickState.MIN_RATE),
-                formatRate(ServerTickState.MAX_RATE));
+                    "command.tick.rate.outOfRange",
+                    args[1],
+                    formatRate(ServerTickState.MIN_RATE),
+                    formatRate(ServerTickState.MAX_RATE));
         }
         ServerTickState.setRate(rate);
         notify(sender, "command.tick.rate.success", formatRate(rate));
@@ -174,19 +173,20 @@ public class CommandTick extends CommandBase {
             send(sender, Messages.translate("command.tick.query.average.sprinting", formatMillis(averageMillis)));
             if (ServerTickState.isSprintUnlimited()) {
                 send(
-                    sender,
-                    Messages.translate("command.tick.query.sprint.unlimited", ServerTickState.getSprintTicksDone()));
+                        sender,
+                        Messages.translate(
+                                "command.tick.query.sprint.unlimited", ServerTickState.getSprintTicksDone()));
             } else {
                 send(sender, Messages.translate("command.tick.query.sprint", ServerTickState.getSprintTicksLeft()));
             }
         } else {
             send(sender, Messages.translate("command.tick.query.rate.running", rate));
             send(
-                sender,
-                Messages.translate(
-                    "command.tick.query.average.running",
-                    formatMillis(averageMillis),
-                    formatMillis(targetMillis)));
+                    sender,
+                    Messages.translate(
+                            "command.tick.query.average.running",
+                            formatMillis(averageMillis),
+                            formatMillis(targetMillis)));
         }
         if (ServerTickState.isStepping()) {
             send(sender, Messages.translate("command.tick.query.step", ServerTickState.getStepTicksLeft()));
@@ -196,25 +196,25 @@ public class CommandTick extends CommandBase {
             long[] sorted = samples.clone();
             Arrays.sort(sorted);
             send(
-                sender,
-                Messages.translate(
-                    "command.tick.query.percentiles",
-                    formatMillis(percentile(sorted, 0.50)),
-                    formatMillis(percentile(sorted, 0.95)),
-                    formatMillis(percentile(sorted, 0.99)),
-                    sorted.length));
+                    sender,
+                    Messages.translate(
+                            "command.tick.query.percentiles",
+                            formatMillis(percentile(sorted, 0.50)),
+                            formatMillis(percentile(sorted, 0.95)),
+                            formatMillis(percentile(sorted, 0.99)),
+                            sorted.length));
         }
     }
 
     /** Slowest dimensions by average tick time over the last 100 ticks (Forge's per-dimension samples). */
     private void queryDimensions(ICommandSender sender) {
         List<long[]> rows = new ArrayList<>();
-        for (Map.Entry<Integer, long[]> entry : MinecraftServer.getServer().worldTickTimes.entrySet()) {
+        for (Map.Entry<Integer, long[]> entry :
+                MinecraftServer.getServer().worldTickTimes.entrySet()) {
             if (DimensionManager.getWorld(entry.getKey()) != null) {
-                long[] samples = Arrays.stream(entry.getValue())
-                    .filter(t -> t > 0)
-                    .toArray();
-                rows.add(new long[] { entry.getKey(), (long) average(samples) });
+                long[] samples =
+                        Arrays.stream(entry.getValue()).filter(t -> t > 0).toArray();
+                rows.add(new long[] {entry.getKey(), (long) average(samples)});
             }
         }
         rows.sort((a, b) -> Long.compare(b[1], a[1]));
@@ -226,12 +226,12 @@ public class CommandTick extends CommandBase {
             WorldServer world = DimensionManager.getWorld(id);
             String name = world.provider.getDimensionName();
             send(
-                sender,
-                Messages.translate(
-                    "command.tick.query.dimensions.entry",
-                    id,
-                    name,
-                    formatMillis(rows.get(i)[1] / 1_000_000.0)));
+                    sender,
+                    Messages.translate(
+                            "command.tick.query.dimensions.entry",
+                            id,
+                            name,
+                            formatMillis(rows.get(i)[1] / 1_000_000.0)));
         }
         if (rows.size() > shown) {
             send(sender, Messages.translate("command.tick.query.dimensions.more", rows.size() - shown));
@@ -243,21 +243,16 @@ public class CommandTick extends CommandBase {
         if (args.length == 1) {
             return getListOfStringsMatchingLastWord(args, SUBCOMMANDS.toArray(new String[0]));
         }
-        if (args.length == 2) {
-            switch (TimeArgument.lower(args[0])) {
-                case "query":
-                    return getListOfStringsMatchingLastWord(args, "dimensions");
-                case "rate":
-                    return getListOfStringsMatchingLastWord(args, "20");
-                case "step":
-                    return getListOfStringsMatchingLastWord(args, "stop", "1t", "1s");
-                case "sprint":
-                    return getListOfStringsMatchingLastWord(args, "start", "stop", "1s", "1d");
-                default:
-                    return null;
-            }
+        if (args.length != 2) {
+            return null;
         }
-        return null;
+        return switch (args[0].toLowerCase(Locale.ROOT)) {
+            case "query" -> getListOfStringsMatchingLastWord(args, "dimensions");
+            case "rate" -> getListOfStringsMatchingLastWord(args, "20");
+            case "step" -> getListOfStringsMatchingLastWord(args, "stop", "1t", "1s");
+            case "sprint" -> getListOfStringsMatchingLastWord(args, "start", "stop", "1s", "1d");
+            default -> null;
+        };
     }
 
     // region Helpers
@@ -265,9 +260,7 @@ public class CommandTick extends CommandBase {
     /** The server's last 100 tick times in nanoseconds, without slots that have not been filled yet. */
     private static long[] sampleTickTimes() {
         long[] all = MinecraftServer.getServer().tickTimeArray;
-        return Arrays.stream(all)
-            .filter(t -> t > 0)
-            .toArray();
+        return Arrays.stream(all).filter(t -> t > 0).toArray();
     }
 
     private static double average(long[] values) {

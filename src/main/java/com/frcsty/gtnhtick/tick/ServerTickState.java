@@ -22,6 +22,7 @@ public final class ServerTickState {
     private static boolean sprinting;
     /** Sprint started with /tick sprint start: runs until /tick sprint stop. */
     private static boolean sprintUnlimited;
+
     private static long sprintTicksLeft;
     private static long sprintTicksDone;
     private static long sprintNanos;
@@ -247,8 +248,8 @@ public final class ServerTickState {
         frozenBeforeSprint = false;
         TickNetwork.broadcastState();
 
-        String report = Messages
-            .translate("command.tick.sprint.report", ticksPerSecond, String.format("%.2f", millisPerTick));
+        String report =
+                Messages.translate("command.tick.sprint.report", ticksPerSecond, String.format("%.2f", millisPerTick));
         GTNHTick.LOG.info(report);
         Messages.broadcastToOps(report);
     }

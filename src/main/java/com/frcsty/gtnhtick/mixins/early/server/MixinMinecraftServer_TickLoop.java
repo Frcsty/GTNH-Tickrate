@@ -1,17 +1,15 @@
 package com.frcsty.gtnhtick.mixins.early.server;
 
-import net.minecraft.server.MinecraftServer;
-
-import org.apache.logging.log4j.Logger;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-
 import com.frcsty.gtnhtick.GTNHTick;
 import com.frcsty.gtnhtick.tick.ServerTickState;
 import com.frcsty.gtnhtick.tick.TickClock;
 import com.llamalad7.mixinextras.injector.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.server.MinecraftServer;
+import org.apache.logging.log4j.Logger;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
 
 /**
  * Drives the vanilla server loop with {@link TickClock}: it keeps its 50 "ms" per tick, which the virtual clock turns
@@ -24,8 +22,8 @@ public abstract class MixinMinecraftServer_TickLoop {
     private static long gtnhtick$lastLagWarningNanos;
 
     @WrapOperation(
-        method = "run",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getSystemTimeMillis()J"))
+            method = "run",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getSystemTimeMillis()J"))
     private long gtnhtick$virtualTime(Operation<Long> original) {
         // Still call through, so mods reading real time here (ServerUtilities' watchdog) keep working
         original.call();
@@ -50,12 +48,13 @@ public abstract class MixinMinecraftServer_TickLoop {
 
     /** "Can't keep up!": muted while sprinting, reported in real time when the rate is not 20. */
     @WrapWithCondition(
-        method = "run",
-        at = @At(
-            value = "INVOKE",
-            target = "Lorg/apache/logging/log4j/Logger;warn(Ljava/lang/String;[Ljava/lang/Object;)V",
-            ordinal = 0,
-            remap = false))
+            method = "run",
+            at =
+                    @At(
+                            value = "INVOKE",
+                            target = "Lorg/apache/logging/log4j/Logger;warn(Ljava/lang/String;[Ljava/lang/Object;)V",
+                            ordinal = 0,
+                            remap = false))
     private boolean gtnhtick$cantKeepUp(Logger logger, String message, Object[] args) {
         if (ServerTickState.isSprinting()) {
             return false;
@@ -70,10 +69,10 @@ public abstract class MixinMinecraftServer_TickLoop {
         gtnhtick$lastLagWarningNanos = now;
         long behindVirtual = args.length > 0 && args[0] instanceof Long ? (Long) args[0] : 0L;
         GTNHTick.LOG.warn(
-            "Can't keep up! Is the server overloaded? Running {}ms behind at a target of {} TPS, skipping {} tick(s)",
-            TickClock.toRealMillis(behindVirtual),
-            ServerTickState.getRate(),
-            behindVirtual / 50L);
+                "Can't keep up! Is the server overloaded? Running {}ms behind at a target of {} TPS, skipping {} tick(s)",
+                TickClock.toRealMillis(behindVirtual),
+                ServerTickState.getRate(),
+                behindVirtual / 50L);
         return false;
     }
 }

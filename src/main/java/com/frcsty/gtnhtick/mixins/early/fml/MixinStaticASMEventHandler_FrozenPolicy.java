@@ -1,5 +1,9 @@
 package com.frcsty.gtnhtick.mixins.early.fml;
 
+import com.frcsty.gtnhtick.tick.FrozenEventPolicy;
+import cpw.mods.fml.common.eventhandler.Event;
+import cpw.mods.fml.common.gameevent.TickEvent;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -7,10 +11,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import com.frcsty.gtnhtick.tick.FrozenEventPolicy;
-
-import cpw.mods.fml.common.eventhandler.Event;
 
 /**
  * Same as {@link MixinASMEventHandler_FrozenPolicy} for GTNHLib's static event handlers (@EventBusSubscriber). Its
@@ -21,7 +21,7 @@ import cpw.mods.fml.common.eventhandler.Event;
 public abstract class MixinStaticASMEventHandler_FrozenPolicy {
 
     @Shadow
-    @org.spongepowered.asm.mixin.Final
+    @Final
     private String readable;
 
     @Unique
@@ -31,7 +31,7 @@ public abstract class MixinStaticASMEventHandler_FrozenPolicy {
     private void gtnhtick$skipWhileFrozen(Event event, CallbackInfo ci) {
         byte policy = gtnhtick$policy;
         if (policy == FrozenEventPolicy.UNRESOLVED) {
-            if (!(event instanceof cpw.mods.fml.common.gameevent.TickEvent)) {
+            if (!(event instanceof TickEvent)) {
                 return;
             }
             policy = gtnhtick$policy = FrozenEventPolicy.resolve(gtnhtick$handlerName());
@@ -47,8 +47,7 @@ public abstract class MixinStaticASMEventHandler_FrozenPolicy {
         if (readable == null || !readable.startsWith("ASM: ")) {
             return null;
         }
-        String[] parts = readable.substring(5)
-            .split(" ", 2);
+        String[] parts = readable.substring(5).split(" ", 2);
         if (parts.length < 2) {
             return null;
         }

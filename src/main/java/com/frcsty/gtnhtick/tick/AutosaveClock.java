@@ -1,8 +1,7 @@
 package com.frcsty.gtnhtick.tick;
 
-import java.lang.reflect.Field;
-
 import com.frcsty.gtnhtick.GTNHTick;
+import java.lang.reflect.Field;
 
 /**
  * Vanilla autosaves every 900 ticks (Hodgepodge makes that configurable). Counted in ticks, a high rate or a sprint
@@ -46,7 +45,7 @@ public final class AutosaveClock {
             intervalTicks = VANILLA_INTERVAL_TICKS;
             try {
                 Field field = Class.forName("com.mitchej123.hodgepodge.config.TweaksConfig")
-                    .getField("autoSaveInterval");
+                        .getField("autoSaveInterval");
                 int configured = field.getInt(null);
                 if (configured > 0) {
                     intervalTicks = configured;
@@ -55,9 +54,9 @@ public final class AutosaveClock {
                 // No Hodgepodge: vanilla interval
             }
             GTNHTick.LOG.info(
-                "Autosave interval: {} ticks ({} s real time while the tick rate is not 20)",
-                intervalTicks,
-                intervalTicks / 20.0);
+                    "Autosave interval: {} ticks ({} s real time while the tick rate is not 20)",
+                    intervalTicks,
+                    intervalTicks / 20.0);
         }
         return intervalTicks;
     }
